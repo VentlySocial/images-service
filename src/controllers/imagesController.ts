@@ -6,7 +6,7 @@ export class ImagesController {
     try {
       const fileExtension = req.query.fileExtension as string;
       if (!fileExtension) {
-        const validExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'tiff'];
+        const validExtensions = ['jpg', 'jpeg'];
         if (!fileExtension || !validExtensions.includes(fileExtension.toLowerCase())) {
           return res.status(400).json({ error: 'Valid image file extension is required' });
         }
