@@ -12,8 +12,8 @@ export class ImagesController {
         }
       }
       
-      const { url, key } = await imagesService.getPresignedUrlForUpload(fileExtension);
-      res.json({ url, key });
+      const { url, uuid } = await imagesService.getPresignedUrlForUpload(fileExtension);
+      res.json({ url, uuid });
     } catch (error) {
       console.error('Error in getPresignedUrl:', error);
       res.status(500).json({ error: 'Failed to generate presigned URL' });
