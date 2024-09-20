@@ -5,7 +5,11 @@ meta {
 }
 
 get {
-  url: {{BASE_URL}}images/upload
+  url: {{BASE_URL}}images/upload?ext=jpg
   body: none
   auth: none
+}
+
+params:query {
+  ext: jpg
 }

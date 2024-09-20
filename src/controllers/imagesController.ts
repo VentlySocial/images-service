@@ -4,7 +4,7 @@ import { imagesService } from '../services/imagesService';
 export class ImagesController {
   async getPresignedUrl(req: Request, res: Response) {
     try {
-      const fileExtension = req.query.fileExtension as string;
+      const fileExtension = req.query.ext as string;
       if (!fileExtension) {
         const validExtensions = ['jpg', 'jpeg'];
         if (!fileExtension || !validExtensions.includes(fileExtension.toLowerCase())) {

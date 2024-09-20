@@ -1,8 +1,8 @@
-import express from 'express';
+import { Express } from 'express';
 import { imagesController } from '../controllers/imagesController';
 
-const router = express.Router();
+export default function (app: Express) {
 
-router.get('/presigned-url', imagesController.getPresignedUrl);
+    app.get('/images/upload', imagesController.getPresignedUrl);
 
-export default router;
+}

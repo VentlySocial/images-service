@@ -5,7 +5,7 @@ import imagesRoutes from './routes/imagesRoutes';
 const app = express();
 app.use(bodyParser.json());
 
-app.use('/api/images', imagesRoutes);
+imagesRoutes(app);
 
 // Start the server
 app.listen(config.port, async () => {
