@@ -24,7 +24,7 @@ export class ImagesService {
 
     try {
       const url = await getSignedUrl(this.s3Client, command, { expiresIn: 3600 });
-      return { url, uuid };
+      return { url, uuid: uuid + "." + fileExtension };
     } catch (error) {
       console.error('Error generating presigned URL:', error);
       throw new Error('Failed to generate presigned URL');
