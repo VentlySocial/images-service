@@ -13,8 +13,9 @@ export class ImagesService {
     this.bucketName = config.imagesBucketName;
   }
 
-  async getPresignedUrlForUpload(fileExtension: string): Promise<{ url: string; key: string }> {
-    const key = `${uuidv4()}.${fileExtension}`;
+  async getPresignedUrlForUpload(fileExtension: string): Promise<{ url: string; uuid: string }> {
+    const uuid = uuidv4()
+    const key = `${uuid}.${fileExtension}`;
     const command = new PutObjectCommand({
       Bucket: this.bucketName,
       Key: key,
@@ -23,7 +24,7 @@ export class ImagesService {
 
     try {
       const url = await getSignedUrl(this.s3Client, command, { expiresIn: 3600 });
-      return { url, key };
+      return { url, uuid: uuid + "." + fileExtension };
     } catch (error) {
       console.error('Error generating presigned URL:', error);
       throw new Error('Failed to generate presigned URL');
